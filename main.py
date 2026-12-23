@@ -6,6 +6,8 @@ an orange tabby sits bolt upright with its paws neatly together and
 huge innocent eyes, beside a toppled red mug and a glossy coffee
 spill.  A trail of coffee paw-prints leads from the spill straight
 to the cat, which is definitely a coincidence.
+
+Rendered at 3x and downscaled for smooth edges.
 """
 import math
 import os
@@ -60,7 +62,10 @@ def thick_curve(d, points, width, fill):
 
 
 def paw_print(d, cx, cy, size, angle, fill):
-    """One little coffee paw-print, rotated by angle (radians)."""
+    """One little coffee paw-print, rotated by angle (radians).
+
+    The pad sits below four toe beans, all rotated around (cx, cy).
+    """
     def rot(dx, dy):
         return (cx + dx * math.cos(angle) - dy * math.sin(angle),
                 cy + dx * math.sin(angle) + dy * math.cos(angle))
@@ -276,6 +281,7 @@ def draw_spill_and_mug(d):
 
 
 def main():
+    # Layer order: background, then spill/mug, then cat and halo on top.
     img = Image.new("RGBA", (sc(W), sc(H)), (255, 238, 205, 255))
     d = draw_background(img)
     draw_spill_and_mug(d)
